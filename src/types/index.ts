@@ -64,7 +64,6 @@ export interface Operation {
   note: string | null
   category: string | null
   created_at: string
-  source: string | null
   user_id: string
 }
 

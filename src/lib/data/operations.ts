@@ -9,7 +9,7 @@ export async function getOperations(
   const supabase = createClient()
   const { data, error } = await supabase
     .from('operations')
-    .select('id, type, concept, amount, date, note, category, created_at, source, user_id')
+    .select('id, type, concept, amount, date, note, category, created_at, user_id')
     .eq('user_id', userId)
     .gte('date', from)
     .lte('date', to)
@@ -28,7 +28,7 @@ export async function getAllOperationsCombined(userId: string, from: string, to:
   const [opsRes, ventasRes, comprasRes] = await Promise.all([
     supabase
       .from('operations')
-      .select('id, type, concept, amount, date, note, category, created_at, source, user_id')
+      .select('id, type, concept, amount, date, note, category, created_at, user_id')
       .eq('user_id', userId)
       .gte('date', from)
       .lte('date', to),
