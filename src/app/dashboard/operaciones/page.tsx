@@ -23,6 +23,15 @@ import { CSVExportButton } from './CSVExportButton'
 
 const ITEMS_PER_PAGE = 50
 
+function toTime(creadoEn: unknown, fecha: string | null): number {
+  if (typeof creadoEn === 'number') return creadoEn
+  if (typeof creadoEn === 'string') {
+    const parsed = Date.parse(creadoEn)
+    if (!Number.isNaN(parsed)) return parsed
+  }
+  return fecha ? Date.parse(fecha) || 0 : 0
+}
+
 function tipoBadge(tipo: 'venta' | 'compra' | 'gasto') {
   if (tipo === 'venta') return <Badge className="bg-blue-500/20 text-blue-700 dark:text-blue-400 border-blue-300">Venta</Badge>
   if (tipo === 'compra') return <Badge className="bg-orange-500/20 text-orange-700 dark:text-orange-400 border-orange-300">Compra</Badge>
@@ -88,7 +97,7 @@ function OperacionesContent() {
             fuente: 'operations',
             creado_en: o.created_at,
           })),
-        ].sort((a, b) => b.creado_en.localeCompare(a.creado_en))
+        ].sort((a, b) => toTime(b.creado_en, b.fecha) - toTime(a.creado_en, a.fecha))
         setAllData(combined)
         setLoading(false)
       })
