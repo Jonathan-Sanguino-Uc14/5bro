@@ -42,6 +42,14 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: /5bro
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_AI_ENABLED: ${{ vars.NEXT_PUBLIC_AI_ENABLED }}
+          NEXT_PUBLIC_APK_URL: ${{ vars.NEXT_PUBLIC_APK_URL }}
+          NEXT_PUBLIC_APK_VERSION: ${{ vars.NEXT_PUBLIC_APK_VERSION }}
+          NEXT_PUBLIC_APK_BYTES: ${{ vars.NEXT_PUBLIC_APK_BYTES }}
+          NEXT_PUBLIC_APK_DATE: ${{ vars.NEXT_PUBLIC_APK_DATE }}
+          NEXT_PUBLIC_APK_REQUIREMENTS: ${{ vars.NEXT_PUBLIC_APK_REQUIREMENTS }}
+          NEXT_PUBLIC_APK_NOTES: ${{ vars.NEXT_PUBLIC_APK_NOTES }}
+          NEXT_PUBLIC_DOWNLOAD_QR: ${{ vars.NEXT_PUBLIC_DOWNLOAD_QR }}
         run: npm run build
 
       - name: Deploy to gh-pages

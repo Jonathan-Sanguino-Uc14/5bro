@@ -3,12 +3,14 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
+import { ChartNoAxesCombined, ClipboardList, Package, Sparkles, Warehouse } from 'lucide-react'
 
 const navItems = [
-  { href: '/dashboard', label: 'Resumen', icon: '📊' },
-  { href: '/dashboard/productos', label: 'Productos', icon: '📦' },
-  { href: '/dashboard/inventario', label: 'Inventario', icon: '🏭' },
-  { href: '/dashboard/operaciones', label: 'Operaciones', icon: '📋' },
+  { href: '/dashboard', label: 'Resumen', Icon: ChartNoAxesCombined },
+  { href: '/dashboard/productos', label: 'Productos', Icon: Package },
+  { href: '/dashboard/inventario', label: 'Inventario', Icon: Warehouse },
+  { href: '/dashboard/operaciones', label: 'Operaciones', Icon: ClipboardList },
+  { href: '/dashboard/asistente', label: 'Asistente', Icon: Sparkles },
 ]
 
 interface SidebarProps {
@@ -20,12 +22,13 @@ export function Sidebar({ onNavigate }: SidebarProps) {
 
   return (
     <nav className="flex flex-col gap-1 p-3">
-      {navItems.map((item) => {
-        const isActive = pathname === item.href
+      {navItems.map(({ href, label, Icon }) => {
+        const isActive = pathname.replace(/\/$/, '') === href
         return (
           <Link
-            key={item.href}
-            href={item.href}
+            key={href}
+            href={href}
+            aria-current={isActive ? 'page' : undefined}
             onClick={onNavigate}
             className={cn(
               'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
@@ -34,8 +37,8 @@ export function Sidebar({ onNavigate }: SidebarProps) {
                 : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
             )}
           >
-            <span className="text-base" aria-hidden="true">{item.icon}</span>
-            {item.label}
+            <Icon size={17} aria-hidden="true" />
+            {label}
           </Link>
         )
       })}

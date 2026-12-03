@@ -20,6 +20,8 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet'
 import { Sidebar } from './Sidebar'
+import { Brand } from '@/components/site/SiteChrome'
+import { ThemeToggle } from '@/components/site/ThemeToggle'
 
 interface HeaderProps {
   businessName: string | null
@@ -77,7 +79,7 @@ export function Header({ businessName, userEmail }: HeaderProps) {
       </Sheet>
 
       {/* Brand */}
-      <span className="font-semibold text-primary hidden md:block">5Bro</span>
+      <div className="hidden md:block"><Brand /></div>
 
       {/* Business name */}
       <div className="flex-1 min-w-0">
@@ -88,6 +90,7 @@ export function Header({ businessName, userEmail }: HeaderProps) {
         )}
       </div>
 
+      <ThemeToggle />
       {/* User menu */}
       <DropdownMenu>
         <DropdownMenuTrigger
