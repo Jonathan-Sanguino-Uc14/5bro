@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '@/lib/auth/AuthProvider'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -15,7 +16,9 @@ export function AuthForm({ register = false }: { register?: boolean }) {
   const [error, setError] = useState('')
   const [confirmation, setConfirmation] = useState(false)
   const [pending, setPending] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
   const title = register ? 'Crea tu cuenta' : 'Inicia sesión'
+  const passwordAction = showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'
 
   useEffect(() => {
     if (!loading && user) router.replace('/dashboard')
@@ -55,7 +58,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
   return <section className="site-section site-auth">
     <h1>{title}</h1>
     <p className="site-lede mb-6">{register ? 'Usa esta cuenta en 5Bro para Android y en el dashboard.' : 'Usa el mismo correo y contraseña de la app móvil.'}</p>
-    <Card>
+    <Card className="site-auth-card">
       <CardContent>
         {confirmation ? <p role="status">Revisa tu correo y confirma tu cuenta para continuar.</p> :
           <form onSubmit={submit} className="space-y-4">
@@ -69,11 +72,19 @@ export function AuthForm({ register = false }: { register?: boolean }) {
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Contraseña</Label>
-              <Input id="password" name="password" type="password" minLength={register ? 6 : undefined}
-                autoComplete={register ? 'new-password' : 'current-password'} required />
+              <div className="site-auth-password">
+                <Input id="password" name="password" type={showPassword ? 'text' : 'password'}
+                  minLength={register ? 6 : undefined} spellCheck={false} autoCapitalize="none"
+                  autoComplete={register ? 'new-password' : 'current-password'} required />
+                <Button type="button" variant="ghost" aria-label={passwordAction}
+                  aria-controls="password" title={passwordAction}
+                  onClick={() => setShowPassword(visible => !visible)}>
+                  {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+                </Button>
+              </div>
             </div>
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" className="w-full min-h-11" disabled={loading || pending || !!user}>
+            <Button type="submit" className="site-auth-submit w-full min-h-11" disabled={loading || pending || !!user}>
               {pending ? 'Procesando…' : register ? 'Crear cuenta' : 'Entrar'}
             </Button>
           </form>}
